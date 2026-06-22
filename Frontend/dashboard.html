@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Library Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="header">
+  <h1>📚 Library Management System</h1>
+</div>
+
+<div class="container">
+
+  <!-- Manage Books -->
+  <div class="card" id="adminBooksCard">
+    <h2>Manage Books</h2>
+
+    <input type="text" id="title" placeholder="Title">
+    <input type="text" id="author" placeholder="Author">
+    <input type="number" id="qty" placeholder="Quantity">
+    <input type="number" id="deleteId" placeholder="Book ID to delete">
+
+    <button class="green" onclick="addBook()">Add Book</button>
+    <button class="red" onclick="deleteBook()">Delete Book</button>
+    <button class="blue" onclick="showAvailableBooks()">Available Books</button>
+    <button class="gray" onclick="getBooks()">Show All Books</button>
+  </div>
+
+  <!-- Books Table -->
+  <div class="table-box">
+<div>
+  <h3>Books List</h3>
+  <div class="right-side">
+    <h4>Role: <span id="userRole"></span></h4>
+    <h4>Email: <span id="userEmail"></span></h4>
+  </div>
+</div>
+    <div class="search-row">
+      <input type="text" id="bookSearch" placeholder="Search by title or author">
+      <button class="green" onclick="searchBooks()">Search</button>
+      <button class="gray" onclick="clearBookSearch()">Clear</button>
+    </div>
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Title</th>
+          <th>Author</th>
+          <th>Quantity</th>
+          <th>Status</th>
+          <th>Issued To</th>
+          <th>Issued At</th>
+        </tr>
+      </thead>
+      <tbody id="books"></tbody>
+    </table>
+  </div>
+
+  <!-- Register Member -->
+  <div class="card" id="adminRegisterCard">
+    <h2>Register Member</h2>
+    <input type="text" id="memberName" placeholder="Name">
+    <input type="email" id="memberEmail" placeholder="Email">
+    <input type="text" id="memberEnrollment" placeholder="Enrollment Number">
+    <input type="password" id="memberPassword" placeholder="Password">
+    <select id="memberRole">
+      <option value="student">Student</option>
+      <option value="staff">Staff</option>
+    </select>
+
+    <button class="blue" onclick="registerMember()">Register</button>
+  </div>
+
+  <!-- Issue Book -->
+  <div class="card">
+    <h2>Issue Book</h2>
+    <input type="text" id="issueBookId" placeholder="Book ID">
+    <input type="text" id="issueUserId" placeholder="Student ID">
+    <button class="orange" onclick="issueBook()">Issue</button>
+    <button class="red" onclick="getIssuedBooks()">Refresh Issued Books</button>
+  </div>
+
+  <!-- Current Issued Books -->
+  <div class="table-box" id="issuedBooksCard">
+    <h3>Current Assigned Books</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>Issued ID</th>
+          <th>Book ID</th>
+          <th>Title</th>
+          <th>Author</th>
+          <th>Student ID</th>
+          <th>Student Name</th>
+          <th>Status</th>
+          <th>Issued At</th>
+          <th>Due Date</th>
+        </tr>
+      </thead>
+      <tbody id="issuedBooks"></tbody>
+    </table>
+  </div>
+
+  <!-- Return Book -->
+  <div class="card">
+    <h2>Return Book</h2>
+    <input type="text" id="returnId" placeholder="Issued Record ID">
+    <button class="purple" onclick="returnBook()">Return</button>
+  </div>
+
+  <button class="logout" onclick="logout()">Logout</button>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

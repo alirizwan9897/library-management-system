@@ -1,0 +1,17 @@
+{
+  "name": "library-system",
+  "version": "1.0.0",
+  "description": "Library Management System",
+  "main": "server.js",
+  "scripts": {
+    "start": "node backend/server.js",
+    "dev": "node backend/server.js"
+  },
+  "author": "Rizwan",
+  "license": "ISC",
+  "dependencies": {
+    "express": "^4.18.0",
+    "cors": "^2.8.5",
+    "mysql2": "^3.6.0"
+  }
+}
